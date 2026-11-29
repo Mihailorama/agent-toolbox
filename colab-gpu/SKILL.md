@@ -178,6 +178,10 @@ Workload pitfalls seen on Colab:
 - faster-whisper with the newest PyAV fails on `open()` (`metadata_errors`), and pinning an
   old `av` has no wheel for the VM's Python. Decode with `ffmpeg` to a 16 kHz float32 numpy
   array and pass that to `transcribe`.
+- FLUX.1-schnell in bf16 does not fit L4 (22 GB usable) even with `enable_model_cpu_offload()`:
+  the 12B transformer alone is ~24 GB and OOMs at the first step. Load the transformer in
+  8-bit (`BitsAndBytesConfig(load_in_8bit=True)`) or use A100. After an OOM the process
+  still holds the VRAM, so a fallback model in the same process OOMs too: run it in a new one.
 - Gated Hugging Face repos (e.g. FLUX.1-schnell) need the account owner to accept terms and a token
   on the VM; never pass it through `--env` or arguments. Fall back to an ungated model.
 

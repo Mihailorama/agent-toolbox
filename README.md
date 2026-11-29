@@ -8,6 +8,7 @@ Working pieces from my own setup for AI coding agents (Claude Code and Codex acr
 |---|---|---|
 | [codex-reviewer](codex-reviewer/README.md) | Claude Code writes, Codex reviews every diff before commit, at most three rounds | RU, English summary at the bottom |
 | [close-session](close-session/README.md) | One phrase closes an agent session: open threads, client facts, content ideas, decisions and lessons saved to their folders, only own work verified, committed and pushed, merged session branches removed | RU, English summary at the bottom |
+| [colab-gpu](colab-gpu/README.md) | Short heavy GPU jobs on Google Colab from the CLI: GPU picked by memory, capacity vs entitlement errors told apart, cost check before long runs, VM teardown verified after every run | English |
 
 New tools are added as they are published.
 

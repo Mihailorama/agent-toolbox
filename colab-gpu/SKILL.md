@@ -61,6 +61,15 @@ Measured with `scripts/gpu_probe.py` (8192^3 matmul x20):
 | `G4` | 96 GB (RTX PRO 6000 Blackwell) | - | - | - | Not obtained: 503 on 4 tries in a European morning. |
 | `H100` | - | - | - | - | Rejected on the plan tested: quota or entitlement. |
 
+Measured rates and workloads (2026-11-29, a Google AI Pro subscription; rate read from `colab usage`
+while the VM was up): T4 1.24 CU/hr, L4 2.33 CU/hr, A100 8.16 CU/hr.
+- A100: vLLM 0.34.0 + `Qwen/Qwen3.8-27B-FP8`, 300 synthetic 1.3K-token invoices -> 8-field
+  JSON with schema-guided output: 41.3 docs/min, 300/300 valid JSON, 98.6% field accuracy.
+  Cold start: install 80 s, 31 GB download in parallel, model load 199 s.
+- T4: faster-whisper large-v3 int8_float16, batched (batch 16): 31x real time
+  (sequential beam 5: 6.5x).
+- L4: SDXL base 1.0 fp16 1024x1024, 30 steps: 4.9 images/min.
+
 Take the smallest GPU whose memory fits the weights plus activations with headroom. T4 is
 cheapest, but its 2 CPUs and 13 GiB RAM bottleneck data loading.
 
@@ -162,6 +171,15 @@ fixed here), so use the tunnel only when a server port is really needed. Closing
   debug command). Re-auth is the user's step above.
 - 404 / "session not found": the local record is gone, but a server-side VM may survive.
   Check `colab sessions` before creating a new one.
+
+Workload pitfalls seen on Colab:
+- vLLM spawns its engine in a fresh process that re-imports the script: keep all work under
+  `if __name__ == "__main__":` or start fails with "Engine core initialization failed".
+- faster-whisper with the newest PyAV fails on `open()` (`metadata_errors`), and pinning an
+  old `av` has no wheel for the VM's Python. Decode with `ffmpeg` to a 16 kHz float32 numpy
+  array and pass that to `transcribe`.
+- Gated Hugging Face repos (e.g. FLUX.1-schnell) need the account owner to accept terms and a token
+  on the VM; never pass it through `--env` or arguments. Fall back to an ungated model.
 
 ## Mandatory teardown and verification
 

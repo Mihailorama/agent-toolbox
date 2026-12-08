@@ -7,6 +7,7 @@ Working pieces from my own setup for AI coding agents (Claude Code and Codex acr
 | Tool | What it does | Language |
 |---|---|---|
 | [codex-reviewer](codex-reviewer/README.md) | Claude Code writes, Codex reviews every diff before commit, at most three rounds | RU, English summary at the bottom |
+| [factcheck](factcheck/README.md) | Facts, numbers and citations cross-checked by three model families (Claude, Gemini, GPT); every source URL opened and searched for the exact quote | RU, English summary at the bottom |
 | [close-session](close-session/README.md) | One phrase closes an agent session: open threads, client facts, content ideas, decisions and lessons saved to their folders, only own work verified, committed and pushed, merged session branches removed | RU, English summary at the bottom |
 | [colab-gpu](colab-gpu/README.md) | Short heavy GPU jobs on Google Colab from the CLI: GPU picked by memory, capacity vs entitlement errors told apart, cost check before long runs, VM teardown verified after every run | English |
 | [launch-compliance](launch-compliance/README.md) | 20-item legal and compliance check before a launch, a new page, a pricing change or a campaign: policies, consents, cookies, third-party scripts, claims, accessibility, unsubscribe. Evidence per item, fixes to your tracker | RU, English summary at the bottom |
